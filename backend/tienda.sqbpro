@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="tienda.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1922"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="productos" custom_title="0" dock_id="1" table="4,9:mainproductos"/><dock_state state="000000ff00000000fd0000000100000002000003460000021efc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000000003460000011800ffffff000002580000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="pedido_item" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="95"/><column index="2" value="65"/><column index="3" value="77"/><column index="4" value="56"/><column index="5" value="93"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="pedidos" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="63"/><column index="2" value="95"/><column index="3" value="88"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="productos" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="75"/><column index="2" value="103"/><column index="3" value="46"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">PRAGMA foreign_keys = on;
+
+CREATE TABLE IF NOT EXISTS productos(
+id_producto INTEGER PRIMARY KEY,
+nombre_produco TEXT NOT NULL,
+precio INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pedidos(
+id_pedido INTEGER PRIMARY KEY,
+nombre_cliente TEXT NOT NULL,
+correo_cliente TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS pedido_item(
+id_pedido_item INTEGER PRIMARY KEY,
+id_pedido INTEGER NOT NULL,
+id_producto INTEGER NOT NULL,
+cantidad INTEGER NOT NULL,
+precio_unitario INTEGER NOT NULL,
+FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido),
+FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
+);
+</sql><sql name="SQL 2*">INSERT INTO productos(nombre_produco,precio)VALUES
+('Pantalon',99000),
+('Camisa',65000),
+('Zapato',52000);</sql><sql name="SQL 3*">INSERT INTO pedidos(nombre_cliente, correo_cliente) VALUES
+('Emerson Vera', 'emersonamir@gmail.com'),
+('Gabriel Torres', 'jesusgabriel@gmail.com'),
+('Alejandro Ovallos', 'alejandro@gmail.com')</sql><sql name="SQL 4*">INSERT INTO pedido_item(id_pedido, id_producto, cantidad, precio_unitario) VALUES
+(1,1,15, 40000),
+(2,3,4, 20000)</sql><sql name="SQL 5*">SELECT * FROM pedidos
+ORDER BY ;</sql><sql name="SQL 6*">ALTER TABLE pedidos 
+ADD COLUMN creado_en TEXT</sql><sql name="SQL 7*">SELECT id_producto, nombre_produco, precio
+FROM productos
+WHERE id_producto like 1;</sql><sql name="SQL 8"></sql><current_tab id="6"/></tab_sql></sqlb_project>

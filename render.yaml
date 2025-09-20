@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: mini-tienda-frontend
+    env: static
+    buildCommand: npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://tu-backend-en-render.onrender.com/api  # Reemplaza con la URL real de tu backend
